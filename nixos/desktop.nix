@@ -51,6 +51,12 @@ in
   systemd.user.services.xdg-desktop-portal = {
     partOf = [ "xdg-desktop-portal-hyprland.service" ];
     after = [ "xdg-desktop-portal-hyprland.service" ];
+    # NixOS gives every unit its own PATH (just coreutils/systemd), replacing
+    # the session's that uwsm imports. GIO hides apps whose Exec isn't on
+    # PATH, so OpenURI found no handler ("No Apps available" when Qt 6 apps
+    # open a file or folder). Without the default the unit inherits the
+    # session PATH.
+    enableDefaultPath = false;
   };
 
   # Dolphin needs the Plasma menu definition to discover apps for "Open With".
